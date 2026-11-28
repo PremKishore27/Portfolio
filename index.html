@@ -210,7 +210,7 @@ nav a.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight
     <p class="lead" style="margin-bottom:18px">Data &amp; AI · Analytics · Automation</p>
     <h1>I build and visualize data &amp; AI systems that <span class="grad">stand out.</span></h1>
     <p class="lead" style="margin-top:24px">Prem Kishore Venkatakrishnan. M.Eng. student in AI Engineering of Autonomous Systems and working student in Data &amp; BI at Siemens Healthineers, based in Germany.</p>
-    <div class="hud"><a class="chip" href="#skills" data-g="5">Programming</a><a class="chip" href="#skills" data-g="0">Machine learning</a><a class="chip" href="#skills" data-g="1">Reinforcement learning</a><a class="chip" href="#skills" data-g="2">Autonomous systems</a><a class="chip" href="#skills" data-g="3">Data engineering</a><a class="chip" href="#skills" data-g="4">BI &amp; analytics</a></div>
+    <div class="hud"><a class="chip" href="#skills" data-g="0">BI &amp; analytics</a><a class="chip" href="#skills" data-g="1">Data engineering</a><a class="chip" href="#skills" data-g="2">Finance reporting</a><a class="chip" href="#skills" data-g="3">Agentic AI</a><a class="chip" href="#skills" data-g="4">Programming</a><a class="chip" href="#skills" data-g="5">ML &amp; RL</a></div>
     <a class="btn" href="#journey">See my journey</a>
   </div>
   <div class="avatar"><img src="assets/hero.jpg" alt="Portrait of Prem Kishore Venkatakrishnan" width="1200" height="1500"></div>
@@ -232,14 +232,15 @@ nav a.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight
   <h2 class="in">Skill map.</h2>
   <p class="lead in">Hover over a skill to light up its branch.</p>
   <div class="tw"><svg id="hexsvg" viewBox="135 85 430 470" role="group" aria-label="Skill map"></svg>
-  <div class="info" id="info"><h3>Data + AI</h3><p>Six areas, from data pipelines to autonomous systems. Hover over a hexagon to see what sits inside it.</p></div></div>
+  <div class="info" id="info"><h3>Data + AI</h3><p>Six areas, from data pipelines to agentic AI. Hover over a hexagon to see what sits inside it.</p></div></div>
 </section>
 
 <section id="projects">
   <h2 class="in">Projects.</h2>
   <p class="lead in">Hover over a project for a quick look. Open it to read the whole story.</p>
   <h3 class="sub">Work</h3><div class="pg" id="gW"></div>
-  <h3 class="sub">Studies</h3><div class="pg" id="gA"></div>
+  <h3 class="sub">Applied AI</h3><div class="pg" id="gA"></div>
+  <h3 class="sub">Other</h3><div class="pg" id="gO"></div>
 </section>
 <dialog class="dlg" id="dlg" aria-labelledby="dtitle"><div class="dh"><b id="dtitle"></b><button class="x" id="dx" aria-label="Close">✕</button></div><div class="db" id="dbody"></div></dialog>
 
@@ -256,12 +257,12 @@ nav a.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight
 const $=q=>document.querySelector(q);
 /* hex map */
 const B=[
-["Machine learning","Neural networks, SVMs and CNNs for image classification. 90.37% on MNIST.",["CNN · MLP","SVM"]],
-["Reinforcement learning","Q-learning agents that learn by trial and error with reward shaping, trained over 1,000+ episodes in Gymnasium, the standard Python library for RL environments.",["Q-learning","Gymnasium"]],
-["Autonomous systems","Trajectory planning for self-driving cars: smooth paths in Frenet coordinates (distance along the road vs. offset across it), with splines, collision avoidance and overtaking.",["Trajectory planning","Frenet paths"]],
-["Data engineering","ETL pipelines and the Informatica to Snowflake migration. Also Spark, Hive and Redshift.",["Snowflake","Informatica"]],
-["BI & analytics","Power BI, Power Query and Tableau. Turning finance and SCM data into KPIs.",["Power BI","Tableau"]],
-["Programming","Python first, plus Java, HTML, CSS and JavaScript.",["Python","Java"]]];
+["BI & analytics","Power BI, DAX and Power Query, with row-level security so each team sees only its own data. One PLM refresh of about 2 minutes replaced a 40 minute manual cycle. Tableau before that.",["Power BI · DAX","Row-level security"]],
+["Data engineering","ETL pipelines and the Informatica to Snowflake migration, with data modelling and data quality checks. Also Spark, Hive and Redshift.",["Snowflake","Informatica"]],
+["Finance reporting","Actuals, forecast and budget in one view, built from SAP P41, PAM and Esprit/HOP data. I write the KPI and data definitions and turn Finance requirements into reports.",["SAP P41","KPI definitions"]],
+["Agentic AI","Building with Claude: Claude Code, MCP connectors and scheduled agents for research and job search. I built OpenFlow and Trainer Lens with Claude Code.",["Claude Code","MCP connectors"]],
+["Programming","Python and SQL first, plus HTML, CSS and JavaScript.",["Python","SQL"]],
+["ML & RL","Q-learning agents trained over 1,000+ episodes in Gymnasium, and CNN, MLP and SVM models for image classification.",["Q-learning","CNN · SVM"]]];
 const svg=$("#hexsvg"),R=50,S=Math.sqrt(3)*R,cx=350,cy=320,NS="http://www.w3.org/2000/svg",seen=new Set();
 function pts(x,y){return[0,1,2,3,4,5].map(k=>{const a=Math.PI/180*(60*k);return(x+R*.94*Math.cos(a)).toFixed(1)+","+(y+R*.94*Math.sin(a)).toFixed(1)}).join(" ")}
 function hex(x,y,label,cls,grp){
@@ -291,8 +292,16 @@ document.querySelectorAll(".hud a.chip").forEach(a=>a.addEventListener("click",e
 /* projects */
 const IMG={"tj-run":"assets/tj-run.webp","elevate-landing":"assets/elevate-landing.jpg","elevate-overview":"assets/elevate-overview.jpg","elevate-orders":"assets/elevate-orders.jpg","units-highlights":"assets/units-highlights.jpg","units-fy26":"assets/units-fy26.jpg","units-info":"assets/units-info.jpg","pk-heatmap":"assets/pk-heatmap.jpg","pk-bg":"assets/pk-bg.jpg","pk-player":"assets/pk-player.png","pk-goal":"assets/pk-goal.png","pk-h1":"assets/pk-h1.png","pk-h2":"assets/pk-h2.png","pk-h3":"assets/pk-h3.png","pk-h4":"assets/pk-h4.png","tj-result":"assets/tj-result.jpg","tj-overtake":"assets/tj-overtake.jpg","tj-spline":"assets/tj-spline.jpg","gq-chip":"assets/gq-chip.jpg","gq-slices":"assets/gq-slices.jpg","dg-pipeline":"assets/dg-pipeline.jpg","dg-samples":"assets/dg-samples.jpg","dg-draw4":"assets/dg-draw4.jpg","dg-draw2":"assets/dg-draw2.jpg","dg-result":"assets/dg-result.jpg"};
 IMG["pk-gif"]="assets/pikachu-run.gif";
+Object.assign(IMG,{"of-preview":"assets/of-preview.png","of-keyboard":"assets/of-keyboard.png","tl-iv":"assets/tl-iv.png","tl-exact":"assets/tl-exact.png","tl-bag":"assets/tl-bag.png"});
 const GH="https://github.com/PremKishore27/";
 const STUDIES=[
+{t:"OpenFlow",hook:"Talk, tap ✓, and it’s typed. A free voice keyboard that turns a messy “um, meet at 3, no wait, 4” into “Meet at 4.”",st:["Whisper on the device","Android + iPhone","Open source (MIT)"],tags:["Speech-to-text","Whisper","Kotlin","Swift"],vis:"of-preview",url:GH+"openflow-android",
+ ch:[["The idea","Typing on a phone is slow, and most dictation gives a raw, messy transcript. OpenFlow keeps the keyboard you like and adds one gesture: talk. It is a free, open-source take on the voice-typing idea of tools like Wispr Flow."],["The speech model","Whisper runs on the phone. After a one-time model download, dictation works offline and the voice never leaves the device."],["The clean-up","Punctuation is fixed, filler words are dropped and spoken corrections (“no wait, 4”) are followed, so what you send reads like you wrote it. An optional LLM can rewrite selected text on command."],["Two platforms","On Android a small floating icon sits above any keyboard. On iPhone it is a keyboard extension with a guided setup. A macOS version with push-to-talk and Command Mode started it all."],["Shipping it","No account, no ads, no tracking. Releases, install guides and update checks live on GitHub."]],
+ im:[["of-preview","<b>OpenFlow.</b> Talk. Tap ✓. It’s typed."],["of-keyboard","<b>iPhone setup.</b> The guided setup walks through adding the OpenFlow keyboard."]]},
+{t:"Trainer Lens",hook:"Check any Pokémon’s IVs and PvP rank, and see what to throw out of your bag, from a small window that floats over the game.",st:["On-device OCR","IV + PvP rank","Bag advisor"],tags:["Kotlin","Android","OCR","Computer vision"],vis:"tl-iv",url:GH+"trainer-lens",
+ ch:[["The question","Can a phone read the game screen and answer “is this one any good?” without leaving the game? A movable window reads the screen with on-device text recognition and does the maths."],["IV checker","Open a Pokémon and get IV %, Attack / Defense / HP, level and Great / Ultra / Master League rank. An estimate comes from CP, HP and stardust, and the in-game appraisal makes it exact."],["Bag advisor","Scroll through the Items once and it remembers what it saw, then tells you what you can discard and what to keep."],["Private by design","It never taps, swipes or talks to the game’s servers. The screen is processed on the phone and thrown away. No account, no ads."],["Tested","Each build checks about 76,000 cases across all 1,168 forms against the game data. An iPhone build exists as a sideloaded screenshot version."]],
+ note:"Pokémon is © Nintendo / Game Freak / The Pokémon Company. Fan-made, read-only helper.",
+ im:[["tl-iv","<b>Instant estimate.</b> IV range worked out from CP, HP and stardust."],["tl-exact","<b>Exact IVs.</b> After the in-game appraisal the ring turns exact."],["tl-bag","<b>Bag advice.</b> How full the bag is and what you can safely discard."]]},
 {b:"Featured",t:"Pikachu Escape",hook:"Can a tiny electric mouse learn to dodge Team Rocket and reach Ash with no instructions, only trial and error?",st:["7×7 grid world","1,000 episodes","Q-learning"],tags:["Python","Gymnasium","Pygame","Seaborn"],vis:"board",mv:"pk-gif",mcap:"A real run of the repo’s code. Left: episode 1, Pikachu wanders into a trap. Right: episode 1000, the learned 12-step path to Ash.",url:GH+"Pikachu-Escape",
  ch:[["The question","I wanted to see how an agent learns when nobody tells it the rules, so I built the world from scratch and let Pikachu work it out."],["The world","A custom Gymnasium environment: a 7×7 grid, four moves, a start in the top-left corner. Ash waits at the opposite corner and four Team Rocket traps end the episode. Reaching Ash pays +100, a trap costs −10, and every step costs −0.01, so shorter routes win."],["The learning","Tabular Q-learning with ε-greedy exploration. Pikachu starts fully random and explores less as it learns (ε from 1.0 down to 0.1) across 1,000 episodes, updating Q-values with the Bellman rule."],["How it grew","Version 1 had manual arrow-key controls, version 2 random moves, version 3 Q-learning. Rendering was the hard part: pausing the screen was far too slow over thousands of steps, so a clock tick paces the agent instead."],["What I took from it","How much reward design and exploration decay shape what an agent learns. Built for the course Principles of Autonomy and Decision Making."]],
  note:"Characters © Nintendo / Game Freak / The Pokémon Company. Fan-made educational project.",
@@ -305,7 +314,7 @@ const STUDIES=[
  note:"Figures belong to Groq and are shown for academic illustration. Performance numbers come from cited sources and vendor claims.",
  im:[["gq-chip","<b>Simplified design.</b> GroqChip next to a typical GPU die. Figure: Groq."],["gq-slices","<b>Functional slices.</b> Memory, control and ALU units arranged for a streaming data flow. Figure: Groq."]]},
 {t:"Handwritten digit recognition",hook:"Draw a digit with your mouse, watch a neural network read it, then do maths with your own handwriting.",st:["SVM vs MLP vs CNN","MNIST","Handwriting calculator"],tags:["Python","Keras","TensorFlow","Tkinter"],vis:"dg-samples",url:GH+"Handwritten-digits-recognition-May2022-",
- ch:[["The question","Which model reads handwritten digits best? A Bachelor’s team project with Ramprasad D, supervised by Dr. G. Manikandan."],["The comparison","SVM, MLP and CNN, tested on MNIST and compared on accuracy and execution time. The best accuracy reported was 90.37%."],["The pipeline","Images are reshaped to 28×28 and normalized, convolution layers learn the features, and a softmax layer picks one of ten digits."],["The calculator","Once the CNN worked, I wrapped it in a Tkinter app: draw digits, chain them into numbers, pick add, subtract, multiply or divide, and read the answer."],["The limits","One operation on two numbers, no division-by-zero handling, and the model retrains at every launch. Saving it is the obvious next step."]],
+ ch:[["The question","Which model reads handwritten digits best? A Bachelor’s team project with Ramprasad D, supervised by Dr. G. Manikandan."],["The comparison","SVM, MLP and CNN, tested on MNIST and compared on accuracy and execution time."],["The pipeline","Images are reshaped to 28×28 and normalized, convolution layers learn the features, and a softmax layer picks one of ten digits."],["The calculator","Once the CNN worked, I wrapped it in a Tkinter app: draw digits, chain them into numbers, pick add, subtract, multiply or divide, and read the answer."],["The limits","One operation on two numbers, no division-by-zero handling, and the model retrains at every launch. Saving it is the obvious next step."]],
  im:[["dg-pipeline","<b>The pipeline.</b> From input image through pre-processing and feature extraction to recognition."],["dg-draw4","<b>Draw a digit.</b> The canvas captures the mouse strokes and the CNN predicts the number."],["dg-draw2","<b>Draw the next one.</b> Digits chain into multi-digit numbers and two numbers combine with an operation."],["dg-result","<b>The answer.</b> The calculator shows the result of the handwritten sum."]]},
 {t:"Hospital DB blockchain",hook:"What if hospital records couldn’t be quietly edited after the fact?",st:["Built from scratch","SHA-256","Google Colab"],tags:["Python","hashlib","Blockchain"],vis:"chain",url:GH+"Python-blockchain",
  ch:[["The idea","Hospital data is sensitive and must be trustworthy. A blockchain makes tampering visible: change one old block and every block after it stops matching."],["The records","A patient record is a nested Python dictionary: patient details, diagnosis, the attending doctor and the bill."],["The block","A class called neuralCoinBlock holds the previous block’s hash and a list of transactions, and computes its own SHA-256 hash from both. No blockchain libraries."],["The chain","Each new block takes the previous block’s hash as input, which is what links them. A helper also logs every block’s hash with an IST timestamp."],["Try it","Change one character in a transaction and watch the hash change completely."]],
@@ -325,7 +334,8 @@ function vis(v){
 function story(p){return `<div class="pane"><h3>${p.t}</h3><div class="chs">${p.ch.map(c=>`<div><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join("")}</div>${p.note?`<p class="note">${p.note}</p>`:""}${p.url?`<a class="btn" href="${p.url}" target="_blank" rel="noopener">View on GitHub</a>`:""}</div>`}
 function figure(p,k){const m=p.im[k];return `<div class="pane"><figure>${m[0]=="chain"?vis("chain").replace('flex-direction:column','flex-direction:row'):`<img src="${IMG[m[0]]}" alt="${p.t}">`}<figcaption>${m[1]}</figcaption></figure></div>`}
 WORK.reverse();WORK[0].b="Featured";
-const byT=t=>STUDIES.find(p=>p.t==t);
+const OTHER=STUDIES.splice(STUDIES.findIndex(p=>p.t=="Hospital DB blockchain"),1);
+const byT=t=>[...STUDIES,...OTHER].find(p=>p.t==t);
 byT("Pikachu Escape").run={term:`$ python main.py
 Episode 1: Total Reward: -10.13
 Episode 2: Total Reward: -10.51
@@ -350,7 +360,7 @@ Block 1 hash now  fd2417f2d397…
 Block 2 still points to  b164f59be9dd…
 Chain still valid?  False`,cap:"Run from the notebook’s code. The three hashes match the ones saved in the notebook. The tamper test is my own addition to show the idea."};
 function runHtml(r){return `<div class="run"><h4>See it run</h4>${r.img?`<img class="runimg" src="${IMG[r.img]}" alt="Animated output of the project">`:""}<pre class="term">${r.term}</pre><p class="note">${r.cap}</p></div>`}
-const ALL={A:STUDIES,W:WORK};
+const ALL={W:WORK,A:STUDIES,O:OTHER};
 const row=h=>h.replace("flex-direction:column","flex-direction:row").replaceAll("↓ hash","→");
 function lead(p){const v=p.card||p.vis;return v=="board"?vis("board"):v=="chain"?row(vis("chain")):`<img src="${IMG[v]}" alt="">`}
 function pcard(p,g,i){
@@ -374,7 +384,7 @@ dlg.addEventListener("close",()=>{document.body.style.overflow=""});
 
 
 /* brand typewriter */
-(()=>{const el=$("#tw"),W=["Data pipelines","Power BI dashboards","Reinforcement learning","Autonomous systems","Data × AI"];
+(()=>{const el=$("#tw"),W=["Power BI dashboards","Data pipelines","Finance reporting","Agentic AI","Data × AI"];
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent="Data × AI";return}
  let w=0,i=0,del=false;
  (function tick(){const t=W[w];el.textContent=t.slice(0,i);
