@@ -39,14 +39,30 @@ h2{font-size:clamp(34px,5.5vw,60px);line-height:1.07;letter-spacing:-.03em;font-
 .lead{font-size:clamp(18px,2.2vw,24px);color:var(--mute);max-width:620px;line-height:1.35;letter-spacing:-.01em}
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(32px,4vw,72px);align-items:center;padding-top:110px;padding-bottom:60px}
 
+.grad.typing::after{content:"";display:inline-block;width:.06em;height:.82em;margin-left:.08em;background:var(--acc);vertical-align:-.04em;animation:blink 1s steps(2) infinite}
+@media(prefers-reduced-motion:reduce){.grad.typing::after{animation:none}}
+nav #tw{min-width:0}nav #tw::after{display:none}
+.px{position:absolute;right:clamp(18px,2.4vw,40px);top:50%;transform:translateY(-50%);width:48px;height:40px;overflow:visible;shape-rendering:crispEdges;pointer-events:none}
+.px .o{fill:var(--acc)}.px .p{fill:#ff3d7f}.px .t{fill:var(--acc2)}.px .y{fill:#ffc83d}.px .k{fill:var(--ink)}.px .l{fill:#8be6df}
+.px .f1{animation:pf1 1s steps(1) infinite}.px .f2{animation:pf2 1s steps(1) infinite}
+@keyframes pf1{0%{opacity:1}50%{opacity:0}}@keyframes pf2{0%{opacity:0}50%{opacity:1}}
+.row:hover .px{transform:translateY(-50%) scale(1.12)}
+@media(max-width:600px){.px{width:36px;height:30px;top:20px;transform:none}.row:hover .px{transform:none}}
+@media(prefers-reduced-motion:reduce){.px .f1{animation:none;opacity:1}.px .f2{display:none}}
 .grad{background:linear-gradient(100deg,var(--acc),#ff3d7f 55%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hud{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:500}
 .chip i{font-style:normal;color:var(--acc);font-weight:700}
 a.chip{color:var(--ink);text-decoration:none;transition:border-color .3s,background .3s,transform .3s}
+.hud a.chip{background:color-mix(in srgb,var(--acc) 11%,var(--card));border-color:color-mix(in srgb,var(--acc) 34%,var(--line))}
 a.chip:hover,a.chip:focus-visible{border-color:var(--acc);transform:translateY(-1px)}
+.hud a.chip:hover,.hud a.chip:focus-visible{background:color-mix(in srgb,var(--acc) 22%,var(--card))}
 .btn{display:inline-block;margin-top:30px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:99px;padding:13px 26px;font-weight:600;font-size:16px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .btn:hover{transform:scale(1.04)}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hbtns .btn{margin-top:0}
+.hbtns .btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
+.hbtns .btn.alt:hover,.hbtns .btn.alt:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:480px){.hbtns{gap:8px}.hbtns .btn{padding:11px 18px;font-size:15px}}
 .btn:focus-visible,.hx:focus-visible,.dot:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
 .in{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .in.on{opacity:1;transform:none}
@@ -143,6 +159,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 40px}
 .pc .pi h3{font-size:22px;letter-spacing:-.02em}
 .pc .pi p{font-size:15px;color:var(--mute)}
 .pc .go{font-size:14px;font-weight:600;color:var(--acc)}
+.pc.nb .pt{display:none}
+@media(hover:hover){.pc.nb{height:clamp(266px,16vw,396px)}.pc.nb .pv{inset:0}.pc .pi{opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s}.pc:hover .pi,.pc:focus-visible .pi{opacity:1}}
 @media(hover:none){.pc{height:auto}.pc .pv{position:relative;inset:auto;height:210px}.pc .pt{position:static;height:auto;padding:16px 22px 4px}.pc .pi{position:static;transform:none;background:none;backdrop-filter:none;padding:0 22px 22px;gap:8px}.pc .pi h3{display:none}}
 /* detail dialog */
 dialog.dlg{border:0;border-radius:32px;width:min(1100px,95vw);max-width:none;max-height:92svh;padding:0;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain}
@@ -173,7 +191,20 @@ dialog.dlg[open]{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
 .cbtns .btn{margin-top:20px}.cbtns .btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 @media(max-width:480px){.cbtns{gap:8px}.cbtns .btn{padding:11px 17px;font-size:15px}}
 dialog.dlg{margin:auto}
-.pc[data-g="W"] .pv>img{object-fit:contain}
+.pc .pv{padding:22px 22px 16px;background:radial-gradient(90% 80% at 0% 0%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 62%),radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,var(--acc2) 26%,transparent),transparent 62%),var(--bg)}
+.pc[data-g="A"] .pv{background:radial-gradient(90% 80% at 100% 0%,color-mix(in srgb,var(--acc2) 30%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,#ff3d7f 20%,transparent),transparent 62%),var(--bg)}
+.pc[data-g="O"] .pv{background:radial-gradient(90% 80% at 50% 0%,color-mix(in srgb,var(--mute) 22%,transparent),transparent 65%),var(--bg)}
+.pc .pv::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.4px);background-size:16px 16px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);pointer-events:none}
+.pc .win{position:relative;display:flex;flex-direction:column;width:100%;height:100%;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 22px 40px -20px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.12);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .win,.pc:focus-visible .win{transform:translateY(-4px) scale(1.015)}
+.pc .wb{flex:none;display:flex;gap:6px;align-items:center;height:26px;padding:0 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,var(--bg))}
+.pc .wb i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pc .wb i:nth-child(2){background:#ff3d7f}.pc .wb i:nth-child(3){background:var(--acc2)}
+.pc .win img{flex:1;min-height:0;width:100%;height:auto;object-fit:cover;object-position:top center;display:block;border-radius:0}
+.pc[data-g="W"] .win img{object-fit:contain;object-position:center}
+.pc .win img[src*="-banner"],.pc .win img[src*="of-preview"]{object-fit:contain;object-position:center;background:#0b0b0f}
+.pc .pv .board,.pc .pv .chain{position:relative}
+.pc .badge{top:22px;left:auto;right:23px;line-height:26px;padding:0 12px;border-radius:0 13px 0 12px}
 
 
 .avatar{position:relative;justify-self:end;width:auto;max-width:100%;aspect-ratio:4/5;height:calc(100svh - 190px);max-height:760px;min-height:420px;border-radius:40px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
@@ -208,10 +239,10 @@ nav a.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight
 <section class="hero">
   <div>
     <p class="lead" style="margin-bottom:18px">Data &amp; AI · Analytics · Automation</p>
-    <h1>I build and visualize data &amp; AI systems that <span class="grad">stand out.</span></h1>
+    <h1>I build and visualize data &amp; AI systems that <span class="grad" id="rot">stand out.</span></h1>
     <p class="lead" style="margin-top:24px">Prem Kishore Venkatakrishnan. M.Eng. student in AI Engineering of Autonomous Systems and working student in Data &amp; BI at Siemens Healthineers, based in Germany.</p>
     <div class="hud"><a class="chip" href="#skills" data-g="0">BI &amp; analytics</a><a class="chip" href="#skills" data-g="1">Data engineering</a><a class="chip" href="#skills" data-g="2">Finance reporting</a><a class="chip" href="#skills" data-g="3">Agentic AI</a><a class="chip" href="#skills" data-g="4">Programming</a><a class="chip" href="#skills" data-g="5">ML &amp; RL</a></div>
-    <a class="btn" href="#journey">See my journey</a>
+    <div class="hbtns"><a class="btn alt" href="#journey">See my journey</a><a class="btn alt" href="#skills">Skill map</a><a class="btn alt" href="#projects">Projects</a><a class="btn alt" href="#contact">Contact</a></div>
   </div>
   <div class="avatar"><img src="assets/hero.jpg" alt="Portrait of Prem Kishore Venkatakrishnan" width="1200" height="1500"></div>
 </section>
@@ -220,11 +251,11 @@ nav a.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight
   <h2 class="in">Journey.</h2>
   <p class="lead in">From IT student to data engineer to AI engineer, with Power BI and finance along the way.</p>
   <div class="tl">
-    <div class="row in"><time>2018 – 2022</time><h3>Where it started</h3><p><b>B.Tech in Information Technology</b>, St. Joseph’s College of Engineering, India. Machine learning pulled me in through projects: a handwriting calculator that compared SVM, MLP and CNN models, and a hospital blockchain written from scratch.</p></div>
-    <div class="row in"><time>Oct 2022 – Mar 2024</time><h3>Learning data at scale</h3><p><b>Data Engineer, Accenture India</b> (Management &amp; Governance). I built ETL pipelines and kept Tableau reports running across Snowflake, Informatica, Amazon Redshift, Spark and Hive, and supported the move from Informatica to Snowflake, which improved data-processing efficiency by 30%.</p></div>
-    <div class="row in"><time>Mar 2024 – now</time><h3>Turning to AI</h3><p><b>M.Eng. in AI Engineering of Autonomous Systems</b>, TH Ingolstadt, Germany. Here the work became agents and autonomy: a Q-learning Pikachu, motion planning for overtaking, a seminar on Groq’s chip. My thesis looks at how people detect AI-generated videos.</p></div>
-    <div class="row in"><time>Oct 2024 – now</time><h3>Putting it to work</h3><p><b>Working student, Siemens Healthineers</b> (PLM &amp; SCM Finance, Automation &amp; Digitalization). I turn Finance requirements into Power BI dashboards and KPIs for business cases, profit centers, milestones and unit reporting, with views for team leads, project leads and management, drawing on SAP P41, PAM and Esprit/HOP data.</p></div>
-    <div class="row in"><time>Next</time><h3>Both sides together</h3><p>Data and BI experience on one side, AI engineering on the other. I’m looking for data, AI and analytics roles where the two meet.</p></div>
+    <div class="row in"><time>2018 – 2022</time><h3>Where it started</h3><p>Studied Information Technology in India and got hooked on machine learning.</p></div>
+    <div class="row in"><time>Oct 2022 – Mar 2024</time><h3>Learning data at scale</h3><p>Data Engineer at Accenture, building the data pipelines behind business reports.</p></div>
+    <div class="row in"><time>Mar 2024 – now</time><h3>Turning to AI</h3><p>Master’s in AI Engineering at TH Ingolstadt, Germany.</p></div>
+    <div class="row in"><time>Oct 2024 – now</time><h3>Putting it to work</h3><p>Working student at Siemens Healthineers, turning finance data into Power BI dashboards.</p></div>
+    <div class="row in"><time>Next</time><h3>Both sides together</h3><p>Looking for data and AI roles where the two meet.</p></div>
   </div>
 </section>
 
@@ -292,31 +323,31 @@ document.querySelectorAll(".hud a.chip").forEach(a=>a.addEventListener("click",e
 /* projects */
 const IMG={"tj-run":"assets/tj-run.webp","elevate-landing":"assets/elevate-landing.jpg","elevate-overview":"assets/elevate-overview.jpg","elevate-orders":"assets/elevate-orders.jpg","units-highlights":"assets/units-highlights.jpg","units-fy26":"assets/units-fy26.jpg","units-info":"assets/units-info.jpg","pk-heatmap":"assets/pk-heatmap.jpg","pk-bg":"assets/pk-bg.jpg","pk-player":"assets/pk-player.png","pk-goal":"assets/pk-goal.png","pk-h1":"assets/pk-h1.png","pk-h2":"assets/pk-h2.png","pk-h3":"assets/pk-h3.png","pk-h4":"assets/pk-h4.png","tj-result":"assets/tj-result.jpg","tj-overtake":"assets/tj-overtake.jpg","tj-spline":"assets/tj-spline.jpg","gq-chip":"assets/gq-chip.jpg","gq-slices":"assets/gq-slices.jpg","dg-pipeline":"assets/dg-pipeline.jpg","dg-samples":"assets/dg-samples.jpg","dg-draw4":"assets/dg-draw4.jpg","dg-draw2":"assets/dg-draw2.jpg","dg-result":"assets/dg-result.jpg"};
 IMG["pk-gif"]="assets/pikachu-run.gif";
-Object.assign(IMG,{"of-preview":"assets/of-preview.png","of-keyboard":"assets/of-keyboard.png","tl-iv":"assets/tl-iv.png","tl-exact":"assets/tl-exact.png","tl-bag":"assets/tl-bag.png"});
+Object.assign(IMG,{"tl-banner":"assets/tl-banner.png","pk-banner":"assets/pk-banner.png","tj-banner":"assets/tj-banner.png","gq-banner":"assets/gq-banner.png","dg-banner":"assets/dg-banner.png","bc-banner":"assets/bc-banner.png","of-preview":"assets/of-preview.png","of-keyboard":"assets/of-keyboard.png","tl-iv":"assets/tl-iv.png","tl-exact":"assets/tl-exact.png","tl-bag":"assets/tl-bag.png"});
 const GH="https://github.com/PremKishore27/";
 const STUDIES=[
-{t:"OpenFlow",hook:"Talk, tap ✓, and it’s typed. A free voice keyboard that turns a messy “um, meet at 3, no wait, 4” into “Meet at 4.”",st:["Whisper on the device","Android + iPhone","Open source (MIT)"],tags:["Speech-to-text","Whisper","Kotlin","Swift"],vis:"of-preview",url:GH+"openflow-android",
+{t:"OpenFlow",card:"of-preview",hook:"Talk, tap ✓, and it’s typed. A free voice keyboard that turns a messy “um, meet at 3, no wait, 4” into “Meet at 4.”",st:["Whisper on the device","Android + iPhone","Open source (MIT)"],tags:["Speech-to-text","Whisper","Kotlin","Swift"],vis:"of-preview",url:GH+"openflow-android",
  ch:[["The idea","Typing on a phone is slow, and most dictation gives a raw, messy transcript. OpenFlow keeps the keyboard you like and adds one gesture: talk. It is a free, open-source take on the voice-typing idea of tools like Wispr Flow."],["The speech model","Whisper runs on the phone. After a one-time model download, dictation works offline and the voice never leaves the device."],["The clean-up","Punctuation is fixed, filler words are dropped and spoken corrections (“no wait, 4”) are followed, so what you send reads like you wrote it. An optional LLM can rewrite selected text on command."],["Two platforms","On Android a small floating icon sits above any keyboard. On iPhone it is a keyboard extension with a guided setup. A macOS version with push-to-talk and Command Mode started it all."],["Shipping it","No account, no ads, no tracking. Releases, install guides and update checks live on GitHub."]],
  im:[["of-preview","<b>OpenFlow.</b> Talk. Tap ✓. It’s typed."],["of-keyboard","<b>iPhone setup.</b> The guided setup walks through adding the OpenFlow keyboard."]]},
-{t:"Trainer Lens",hook:"Check any Pokémon’s IVs and PvP rank, and see what to throw out of your bag, from a small window that floats over the game.",st:["On-device OCR","IV + PvP rank","Bag advisor"],tags:["Kotlin","Android","OCR","Computer vision"],vis:"tl-iv",url:GH+"trainer-lens",
+{t:"Trainer Lens",card:"tl-banner",hook:"Check any Pokémon’s IVs and PvP rank, and see what to throw out of your bag, from a small window that floats over the game.",st:["On-device OCR","IV + PvP rank","Bag advisor"],tags:["Kotlin","Android","OCR","Computer vision"],vis:"tl-banner",url:GH+"trainer-lens",
  ch:[["The question","Can a phone read the game screen and answer “is this one any good?” without leaving the game? A movable window reads the screen with on-device text recognition and does the maths."],["IV checker","Open a Pokémon and get IV %, Attack / Defense / HP, level and Great / Ultra / Master League rank. An estimate comes from CP, HP and stardust, and the in-game appraisal makes it exact."],["Bag advisor","Scroll through the Items once and it remembers what it saw, then tells you what you can discard and what to keep."],["Private by design","It never taps, swipes or talks to the game’s servers. The screen is processed on the phone and thrown away. No account, no ads."],["Tested","Each build checks about 76,000 cases across all 1,168 forms against the game data. An iPhone build exists as a sideloaded screenshot version."]],
  note:"Pokémon is © Nintendo / Game Freak / The Pokémon Company. Fan-made, read-only helper.",
  im:[["tl-iv","<b>Instant estimate.</b> IV range worked out from CP, HP and stardust."],["tl-exact","<b>Exact IVs.</b> After the in-game appraisal the ring turns exact."],["tl-bag","<b>Bag advice.</b> How full the bag is and what you can safely discard."]]},
-{b:"Featured",t:"Pikachu Escape",hook:"Can a tiny electric mouse learn to dodge Team Rocket and reach Ash with no instructions, only trial and error?",st:["7×7 grid world","1,000 episodes","Q-learning"],tags:["Python","Gymnasium","Pygame","Seaborn"],vis:"board",mv:"pk-gif",mcap:"A real run of the repo’s code. Left: episode 1, Pikachu wanders into a trap. Right: episode 1000, the learned 12-step path to Ash.",url:GH+"Pikachu-Escape",
+{b:"Featured",t:"Pikachu Escape",card:"pk-banner",hook:"Can a tiny electric mouse learn to dodge Team Rocket and reach Ash with no instructions, only trial and error?",st:["7×7 grid world","1,000 episodes","Q-learning"],tags:["Python","Gymnasium","Pygame","Seaborn"],vis:"board",mv:"pk-gif",mcap:"A real run of the repo’s code. Left: episode 1, Pikachu wanders into a trap. Right: episode 1000, the learned 12-step path to Ash.",url:GH+"Pikachu-Escape",
  ch:[["The question","I wanted to see how an agent learns when nobody tells it the rules, so I built the world from scratch and let Pikachu work it out."],["The world","A custom Gymnasium environment: a 7×7 grid, four moves, a start in the top-left corner. Ash waits at the opposite corner and four Team Rocket traps end the episode. Reaching Ash pays +100, a trap costs −10, and every step costs −0.01, so shorter routes win."],["The learning","Tabular Q-learning with ε-greedy exploration. Pikachu starts fully random and explores less as it learns (ε from 1.0 down to 0.1) across 1,000 episodes, updating Q-values with the Bellman rule."],["How it grew","Version 1 had manual arrow-key controls, version 2 random moves, version 3 Q-learning. Rendering was the hard part: pausing the screen was far too slow over thousands of steps, so a clock tick paces the agent instead."],["What I took from it","How much reward design and exploration decay shape what an agent learns. Built for the course Principles of Autonomy and Decision Making."]],
  note:"Characters © Nintendo / Game Freak / The Pokémon Company. Fan-made educational project.",
  im:[["pk-heatmap","<b>What Pikachu learned.</b> The Q-value for each move (up, down, right, left) in every cell. Brighter means higher expected reward, H marks traps and G the goal."]]},
-{t:"Trajectory planning",hook:"How does a self-driving car decide to overtake on a bend, smoothly and safely, within a fraction of a second?",st:["Frenet optimal trajectory","Overtaking on curves","Replans every step"],tags:["Python","Splines","Polynomials","Planning"],vis:"tj-overtake",url:GH+"Trajectory-planning",
+{t:"Trajectory planning",card:"tj-banner",hook:"How does a self-driving car decide to overtake on a bend, smoothly and safely, within a fraction of a second?",st:["Frenet optimal trajectory","Overtaking on curves","Replans every step"],tags:["Python","Splines","Polynomials","Planning"],vis:"tj-overtake",url:GH+"Trajectory-planning",
  ch:[["The goal","A course project (June 2024) with four scenarios: wait for a pedestrian, drive on, overtake a vehicle, and overtake on a curve. The code covers overtaking; the pedestrian scenario lives in the slide deck."],["The road","A cubic spline turns a few waypoints into a smooth road. Planning runs in Frenet coordinates (distance along the road, offset from its centerline), so curves take care of themselves."],["The candidates","Every step the car generates many paths: quintic polynomials for sideways motion, quartic ones for speed. Paths that break speed, acceleration, curvature or collision limits are dropped."],["The choice","The rest are scored on jerk, duration and how well they reach the target speed. The cheapest path wins, the car drives one step, then replans."],["The overtake","The car cruises at 30 km/h. When the vehicle ahead is within 20 m, it targets 50 km/h to pass, then settles back."],["The limits","Perfect information, hand-tuned weights and structured roads. Sensor noise and reacting obstacles are the next step."]],
  im:[["tj-spline","<b>The road.</b> A cubic spline through waypoints gives position, heading and curvature at any point."],["tj-result","<b>The result.</b> The planned trajectory (red) passes the blue car on a curved road."]]},
-{t:"Groq TSP seminar",hook:"What if a chip had no surprises? Groq’s processor runs on a fixed schedule, so every run takes the same time.",st:["IEEE-style paper","Groq TSP vs Google TPU","Seminar, TH Ingolstadt"],tags:["AI hardware","Research","Paper + slides"],vis:"gq-chip",url:GH+"Groq-TSP-Seminar",
+{t:"Groq TSP seminar",card:"gq-banner",hook:"What if a chip had no surprises? Groq’s processor runs on a fixed schedule, so every run takes the same time.",st:["IEEE-style paper","Groq TSP vs Google TPU","Seminar, TH Ingolstadt"],tags:["AI hardware","Research","Paper + slides"],vis:"gq-chip",url:GH+"Groq-TSP-Seminar",
  ch:[["The question","Deep learning outgrew CPUs and GPUs. For a scientific seminar at TH Ingolstadt I studied a chip built differently: Groq’s Tensor Streaming Processor."],["The design","Instead of a mesh of identical cores, functional slices (integer, floating point, memory, matrix, switch) run in columns. Each has its own small instruction set and needs no complex control logic."],["The trade","The compiler schedules everything in advance, so latency is predictable and debugging is easier. Large on-chip memory feeds streams of data between the slices."],["The comparison","Google’s TPU uses a 256×256 systolic array and takes instructions from a host CPU. Its ecosystem is mature, while Groq’s is young."],["The verdict","A promising approach, but adoption depends on software, programmability and integration, and head-to-head benchmarks are still needed."]],
  note:"Figures belong to Groq and are shown for academic illustration. Performance numbers come from cited sources and vendor claims.",
  im:[["gq-chip","<b>Simplified design.</b> GroqChip next to a typical GPU die. Figure: Groq."],["gq-slices","<b>Functional slices.</b> Memory, control and ALU units arranged for a streaming data flow. Figure: Groq."]]},
-{t:"Handwritten digit recognition",hook:"Draw a digit with your mouse, watch a neural network read it, then do maths with your own handwriting.",st:["SVM vs MLP vs CNN","MNIST","Handwriting calculator"],tags:["Python","Keras","TensorFlow","Tkinter"],vis:"dg-samples",url:GH+"Handwritten-digits-recognition-May2022-",
+{t:"Handwritten digit recognition",card:"dg-banner",hook:"Draw a digit with your mouse, watch a neural network read it, then do maths with your own handwriting.",st:["SVM vs MLP vs CNN","MNIST","Handwriting calculator"],tags:["Python","Keras","TensorFlow","Tkinter"],vis:"dg-samples",url:GH+"Handwritten-digits-recognition-May2022-",
  ch:[["The question","Which model reads handwritten digits best? A Bachelor’s team project with Ramprasad D, supervised by Dr. G. Manikandan."],["The comparison","SVM, MLP and CNN, tested on MNIST and compared on accuracy and execution time."],["The pipeline","Images are reshaped to 28×28 and normalized, convolution layers learn the features, and a softmax layer picks one of ten digits."],["The calculator","Once the CNN worked, I wrapped it in a Tkinter app: draw digits, chain them into numbers, pick add, subtract, multiply or divide, and read the answer."],["The limits","One operation on two numbers, no division-by-zero handling, and the model retrains at every launch. Saving it is the obvious next step."]],
  im:[["dg-pipeline","<b>The pipeline.</b> From input image through pre-processing and feature extraction to recognition."],["dg-draw4","<b>Draw a digit.</b> The canvas captures the mouse strokes and the CNN predicts the number."],["dg-draw2","<b>Draw the next one.</b> Digits chain into multi-digit numbers and two numbers combine with an operation."],["dg-result","<b>The answer.</b> The calculator shows the result of the handwritten sum."]]},
-{t:"Hospital DB blockchain",hook:"What if hospital records couldn’t be quietly edited after the fact?",st:["Built from scratch","SHA-256","Google Colab"],tags:["Python","hashlib","Blockchain"],vis:"chain",url:GH+"Python-blockchain",
+{t:"Hospital DB blockchain",card:"bc-banner",hook:"What if hospital records couldn’t be quietly edited after the fact?",st:["Built from scratch","SHA-256","Google Colab"],tags:["Python","hashlib","Blockchain"],vis:"chain",url:GH+"Python-blockchain",
  ch:[["The idea","Hospital data is sensitive and must be trustworthy. A blockchain makes tampering visible: change one old block and every block after it stops matching."],["The records","A patient record is a nested Python dictionary: patient details, diagnosis, the attending doctor and the bill."],["The block","A class called neuralCoinBlock holds the previous block’s hash and a list of transactions, and computes its own SHA-256 hash from both. No blockchain libraries."],["The chain","Each new block takes the previous block’s hash as input, which is what links them. A helper also logs every block’s hash with an IST timestamp."],["Try it","Change one character in a transaction and watch the hash change completely."]],
  im:[["chain","<b>Hash-linked blocks.</b> Each block stores the previous block’s hash, so editing old data breaks everything after it."]]}];
 const WORK=[
@@ -362,9 +393,9 @@ Chain still valid?  False`,cap:"Run from the notebook’s code. The three hashes
 function runHtml(r){return `<div class="run"><h4>See it run</h4>${r.img?`<img class="runimg" src="${IMG[r.img]}" alt="Animated output of the project">`:""}<pre class="term">${r.term}</pre><p class="note">${r.cap}</p></div>`}
 const ALL={W:WORK,A:STUDIES,O:OTHER};
 const row=h=>h.replace("flex-direction:column","flex-direction:row").replaceAll("↓ hash","→");
-function lead(p){const v=p.card||p.vis;return v=="board"?vis("board"):v=="chain"?row(vis("chain")):`<img src="${IMG[v]}" alt="">`}
+function lead(p){const v=p.card||p.vis;return v=="board"?vis("board"):v=="chain"?row(vis("chain")):`<div class="win"><span class="wb"><i></i><i></i><i></i></span><img src="${IMG[v]}" alt=""></div>`}
 function pcard(p,g,i){
- return `<button class="pc${p.b?" feat":""}" data-g="${g}" data-i="${i}" aria-label="Open ${p.t}">${p.b?`<span class="badge">${p.b}</span>`:""}<div class="pv">${lead(p)}</div><div class="pt"><h3>${p.t}</h3><span>${p.tags.slice(0,3).join(" · ")}</span></div><div class="pi"><h3>${p.t}</h3><p>${p.hook}</p><ul class="st">${p.st.map(x=>`<li>${x}</li>`).join("")}</ul><span class="go">Open project</span></div></button>`}
+ return `<button class="pc${p.b?" feat":""}${p.card?" nb":""}" data-g="${g}" data-i="${i}" aria-label="Open ${p.t}">${p.b?`<span class="badge">${p.b}</span>`:""}<div class="pv">${lead(p)}</div><div class="pt"><h3>${p.t}</h3><span>${p.tags.slice(0,3).join(" · ")}</span></div><div class="pi"><h3>${p.t}</h3><p>${p.hook}</p><ul class="st">${p.st.map(x=>`<li>${x}</li>`).join("")}</ul><span class="go">Open project</span></div></button>`}
 Object.entries(ALL).forEach(([g,l])=>{$("#g"+g).innerHTML=l.map((p,i)=>pcard(p,g,i)).join("")});
 const dlg=$("#dlg");
 function mvHTML(p){const v=p.mv||p.vis;return v=="chain"?"":v=="board"?vis("board"):`<img src="${IMG[v]}" alt="${p.t}">`+(p.mcap?`<p class="note" style="margin-top:10px">${p.mcap}</p>`:"")}
@@ -383,13 +414,30 @@ dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
 dlg.addEventListener("close",()=>{document.body.style.overflow=""});
 
 
-/* brand typewriter */
-(()=>{const el=$("#tw"),W=["Power BI dashboards","Data pipelines","Finance reporting","Agentic AI","Data × AI"];
- if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent="Data × AI";return}
- let w=0,i=0,del=false;
+/* pixel art on the journey rows: two frames per sprite, swapped by CSS */
+(()=>{const bars=h=>{const g=[];for(let y=0;y<10;y++){let r="";for(let x=0;x<12;x++){const b=[1,4,7,10].findIndex(s=>x==s||x==s+1);r+=y==9?"k":b>=0&&y>=9-h[b]?"opyt"[b]:"."}g.push(r)}return g};
+ const S=[
+ [["............","....kkkk....","..kkkkkkkk..",".kkkkkkkkkk.","..kkkkkkkky.","...tttttt.y.","...tttttt.y.","...tttttt.yy","....tttt....","............"],
+  ["............","....kkkk....","..kkkkkkkk..",".kkkkkkkkkk.","..kkkkkkkky.","...tttttty..","...tttttty..","...ttttttyy.","....tttt....","............"]],
+ [["............","............","..llllll....",".llllllll...",".tttttttt...",".pppppppp...",".tttttttt.o.",".tttttttt...","..tttttt....","............"],
+  ["............","............","..llllll....",".llllllll...",".tttttttt...",".oooooooo...",".tttttttt..o",".tttttttt...","..tttttt....","............"]],
+ [[".....oo.....",".....kk.....","..kkkkkkkk..","..kttkkttk..","..kttkkttk..","..kkkkkkkk..","..kkoooookk..","..kkkkkkkk..","....kkkk....","...kkkkkk..."],
+  [".....pp.....",".....kk.....","..kkkkkkkk..","..kkkkkkkk..","..kttkkttk..","..kkkkkkkk..","..kkoooookk..","..kkkkkkkk..","....kkkk....","...kkkkkk..."]],
+ [bars([4,7,5,8]),bars([6,4,8,5])],
+ [[".....oo.....","....oooo....","....otto....","....otto....","....oooo....","...poooop...","...p.oo.p...","......yy....","......y.....","............"],
+  [".....oo.....","....oooo....","....otto....","....otto....","....oooo....","...poooop...","...p.oo.p...","......yy....","......yy....","......y....."]]];
+ document.querySelectorAll(".tl .row").forEach((r,i)=>{const s=S[i];if(!s)return;
+  r.insertAdjacentHTML("beforeend",`<svg class="px" viewBox="0 0 12 10" aria-hidden="true" style="--d:${i*.2}s">`+s.map((g,n)=>`<g class="f${n+1}" style="animation-delay:${i*.2}s">`+g.map((row,y)=>[...row].map((c,x)=>c=="."?"":`<rect class="${c}" x="${x}" y="${y}" width="1" height="1"/>`).join("")).join("")+"</g>").join("")+"</svg>")})})();
+/* headline typewriter */
+(()=>{const el=$("#rot");if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const W=["stand out.","people actually use.","make data easy to see.","turn numbers into decisions.","automate the boring reports.","put AI agents to work."],h=el.closest("h1");
+ el.classList.add("typing");
+ const fit=()=>{h.style.minHeight="";const keep=el.textContent;let m=0;W.forEach(t=>{el.textContent=t;m=Math.max(m,h.offsetHeight)});el.textContent=keep;h.style.minHeight=m+"px"};
+ fit();addEventListener("resize",fit);
+ let w=0,i=W[0].length,del=true;
  (function tick(){const t=W[w];el.textContent=t.slice(0,i);
-  let d=del?35:70;
-  if(!del&&i==t.length){d=1500;del=true}else if(del&&i==0){del=false;w=(w+1)%W.length;d=350}else i+=del?-1:1;
+  let d=del?30:65;
+  if(!del&&i==t.length){d=2200;del=true}else if(del&&i==0){del=false;w=(w+1)%W.length;d=300}else i+=del?-1:1;
   setTimeout(tick,d)})()})();
 /* scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
